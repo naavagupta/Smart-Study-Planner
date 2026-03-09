@@ -1,0 +1,145 @@
+x<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner | Personal Schedule Generator</title>
+    <meta name="description" content="Create a balanced daily study schedule based on your exam dates, subject difficulty, and available hours.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="header text-center">
+            <h1 class="gradient-text">Smart Study Planner</h1>
+            <p class="subtitle">Your Personal Study Schedule Generator</p>
+        </header>
+
+        <main class="main-content grid">
+            <!-- Input Section -->
+            <section class="panel glass-panel input-section">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-calendar-plus"></i> Create Plan</h2>
+                </div>
+                
+                <form id="planner-form">
+                    <div class="form-group">
+                        <label for="daily-hours">Available Study Hours (per day)</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-clock"></i>
+                            <input type="number" id="daily-hours" min="1" max="24" placeholder="e.g., 4" required>
+                        </div>
+                    </div>
+
+                    <div class="subjects-header">
+                        <h3>Subjects</h3>
+                        <button type="button" id="add-subject-btn" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-plus"></i> Add Subject
+                        </button>
+                    </div>
+
+                    <div id="subjects-container">
+                        <!-- Default Subject Input Row -->
+                        <div class="subject-row">
+                            <div class="form-group">
+                                <input type="text" class="subj-name" placeholder="Subject Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" class="subj-date" required>
+                            </div>
+                            <div class="form-group">
+                                <select class="subj-difficulty" required>
+                                    <option value="" disabled selected>Difficulty</option>
+                                    <option value="hard">Hard</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="easy">Easy</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn-remove" title="Remove Subject" style="display: none;">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block shadow-glow">
+                        <i class="fa-solid fa-calendar-check"></i> Create My Schedule
+                    </button>
+                </form>
+            </section>
+
+            <!-- Dashboard / Output Section -->
+            <section class="panel dashboard-section">
+                <!-- Dashboard Overview -->
+                <div class="glass-panel overview-panel" id="dashboard-overview" style="display: none;">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-chart-pie"></i> Study Progress Dashboard</h2>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Subjects</h3>
+                                <p id="stat-subjects">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon text-accent"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="stat-info">
+                                <h3>Completed Topics</h3>
+                                <p><span id="stat-completed">0</span> / <span id="stat-total-topics">0</span></p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon text-warning"><i class="fa-solid fa-hourglass-half"></i></div>
+                            <div class="stat-info">
+                                <h3>Study Days Left</h3>
+                                <p id="stat-days-left">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Total Syllabus Progress</span>
+                            <span id="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generated Schedule -->
+                <div class="glass-panel schedule-panel" id="schedule-container" style="display: none;">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-calendar-days"></i> Your Study Plan</h2>
+                        <button id="reset-plan" class="btn btn-outline btn-sm">Reset</button>
+                    </div>
+                    
+                    <div class="timeline" id="schedule-timeline">
+                        <!-- Day cards will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="glass-panel empty-state" id="empty-state">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4308/4308332.png" alt="Planner illustration" class="empty-icon">
+                    <h2>No Schedule Yet</h2>
+                    <p>Enter your subjects, exam dates, and available hours to create a balanced study plan tailored to your needs.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
